@@ -240,3 +240,16 @@ const AU = {
     const flt = (type, f, q) => { const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q || .7; return b; };
     M.gm = gain(0); M.lpm = flt("lowpass", 520, 1); M.lpm.connect(M.gm);
     M.o1 = osc("sawtooth", 30); M.
+// ---------- cabecera ----------
+function setMode(m) { S = fresh(m, true); $("mOn").setAttribute("aria-pressed", m === "on"); $("mOff").setAttribute("aria-pressed", m === "off"); render(); }
+$("mOn").onclick = () => setMode("on"); $("mOff").onclick = () => setMode("off");
+$("rst").onclick = () => { K = { det: 0, late: 0, kg: 0 }; OTD = null; S = fresh(S.mode); render(); };
+$("snd").onclick = () => { const was = AU.c && AU.c.state === "running"; if (sound && !was) { AU.unlocked = false; AU.init(); } else sound = !sound; $("snd").setAttribute("aria-pressed", sound); if (sound) { AU.init(); beep("ot"); if (S.step === "run") AU.machineStart(); } else AU.machineStop(); setTimeout(sndLabel, 150); };
+render(); sndLabel();
+}
+</script>
+</body>
+</html>
+'''
+
+components.html(PANEL, height=900, scrolling=True)
